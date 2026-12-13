@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СТОСЕМНАДЦАТЬ — варианты логотипа</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d0d0d; color: #e8e4dc; font: 400 16px/1.5 'Golos Text', system-ui, sans-serif; padding: clamp(1rem, 4vw, 3rem); }
+  h1 { font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.1 'Old Standard TT', serif; margin: 0 0 .5rem; }
+  .lead { margin: 0 0 1.5rem; color: #a8a39a; max-width: 60ch; }
+  .pal { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 3rem; }
+  .pal button { font: 500 .875rem 'Golos Text', sans-serif; color: #e8e4dc; background: transparent; border: 1px solid #3a3a3a; border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; display: inline-flex; align-items: center; gap: .6rem; transition: background-color .2s ease, border-color .2s ease; }
+  .pal button[aria-pressed="true"] { background: #e8e4dc; color: #111; border-color: #e8e4dc; }
+  .pal i { width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid currentColor; }
+  .pal [data-pal="brass"] i { background: #C8A86A; border-color: #C8A86A; }
+  .pal [data-pal="steel"] i { background: #9FB4C6; border-color: #9FB4C6; }
+  .pal [data-pal="bw"] i { background: linear-gradient(90deg, #111 50%, #fff 50%); }
+  .var { margin-bottom: clamp(3rem, 7vw, 5rem); }
+  .var h2 { font: 700 1.5rem/1.2 'Old Standard TT', serif; margin: 0 0 .35rem; }
+  .var p { margin: 0 0 1.25rem; color: #a8a39a; max-width: 62ch; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+  .panel { border-radius: 18px; padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2.5rem); display: grid; gap: 2.5rem; justify-items: center; background: var(--bg); color: var(--ink); }
+  .dark { --bg: #151515; --ink: #F3EFE7; }
+  .light { --bg: #ECE7DC; --ink: #171514; }
+  body[data-pal="bw"] .panel { --acc: var(--ink); }
+  body[data-pal="brass"] .dark { --acc: #C8A86A; }
+  body[data-pal="brass"] .light { --acc: #8A6A2C; }
+  body[data-pal="steel"] .dark { --acc: #9FB4C6; }
+  body[data-pal="steel"] .light { --acc: #44607A; }
+  .af { fill: var(--acc); }
+  .as { stroke: var(--acc); fill: none; }
+
+  .lock { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+  .lock.row { flex-direction: row; gap: 1.5rem; }
+  .lock.row .wm { align-items: flex-start; text-align: left; }
+  .lock svg.mark { display: block; width: clamp(12rem, 24vw, 15rem); height: auto; overflow: visible; }
+  .lock.row svg.mark { width: clamp(6.5rem, 12vw, 8.5rem); }
+  .wm { display: flex; flex-direction: column; align-items: center; gap: .55rem; font-family: 'Old Standard TT', serif; text-transform: uppercase; }
+  .wm b { font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.6rem); letter-spacing: .24em; margin-right: -.24em; line-height: 1; }
+  .lock.row .wm b { margin-right: 0; font-size: clamp(1.05rem, 1.9vw, 1.45rem); }
+  .wm .rule { display: flex; align-items: center; gap: .6rem; width: 100%; color: var(--acc); }
+  .wm .rule::before, .wm .rule::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .7; }
+  .wm .rule span { width: .4rem; height: .4rem; background: currentColor; transform: rotate(45deg); }
+  .wm small { font-weight: 500; font-size: .6875rem; letter-spacing: .46em; margin-right: -.46em; opacity: .8; line-height: 1; }
+  .lock.row .wm small { margin-right: 0; white-space: nowrap; letter-spacing: .3em; }
+  .lock.row .wm b { white-space: nowrap; letter-spacing: .2em; }
+
+  .use { display: flex; align-items: center; gap: 1.75rem; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); width: 100%; justify-content: center; flex-wrap: wrap; }
+  .use svg { display: block; overflow: visible; }
+  .use .hd { display: flex; align-items: center; gap: .75rem; font: 700 .8rem/1 'Old Standard TT', serif; letter-spacing: .22em; text-transform: uppercase; }
+  .use .hd svg { height: 1.75rem; width: auto; }
+</style>
+</head>
+<body data-pal="brass">
+
+<h1>СТОСЕМНАДЦАТЬ: варианты логотипа</h1>
+<p class="lead">Четыре варианта знака и надписи. Цвет акцента переключается кнопками, каждый вариант показан на тёмном и на светлом фоне.</p>
+
+<div class="pal" role="group" aria-label="Цвет акцента">
+  <button type="button" data-pal="brass" aria-pressed="true"><i></i>Латунь</button>
+  <button type="button" data-pal="steel" aria-pressed="false"><i></i>Сталь</button>
+  <button type="button" data-pal="bw" aria-pressed="false"><i></i>Чёрно-белый</button>
+</div>
+
+<div id="sheet"></div>
+
+<script>
+(() => {
+  let uid = 0;
+  const T = 'font-family="Old Standard TT, serif" font-weight="700" style="font-feature-settings:\'lnum\'"';
+
+  // 1. Штриховка: цифры в гравюрной штриховке, тень на нижней левой стороне
+  const mark1 = () => { const k = ++uid; return `
+  <svg class="mark" viewBox="0 0 320 150" aria-hidden="true">
+    <defs>
+      <pattern id="h${k}" width="5.2" height="5.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 2.6H5.2" stroke="currentColor" stroke-width="1"/></pattern>
+      <pattern id="x${k}" width="5.2" height="5.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path class="as" d="M0 2.6H5.2" stroke-width="1.5"/></pattern>
+      <linearGradient id="a${k}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <linearGradient id="b${k}" x1="1" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <mask id="ma${k}"><rect width="320" height="150" fill="url(#a${k})"/></mask>
+      <mask id="mb${k}"><rect width="320" height="150" fill="url(#b${k})"/></mask>
+      <text id="t${k}" x="160" y="118" text-anchor="middle" font-size="156" letter-spacing="-1.5" ${T}>117</text>
+    </defs>
+    <use href="#t${k}" fill="currentColor" fill-opacity=".07"/>
+    <g mask="url(#ma${k})"><use href="#t${k}" fill="url(#h${k})"/></g>
+    <g mask="url(#mb${k})"><use href="#t${k}" fill="url(#x${k})"/></g>
+    <use href="#t${k}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>`; };
+
+  // 2. Линия: игла ведёт одну линию под цифрами и оставляет каплю
+  const mark2 = () => { ++uid; return `
+  <svg class="mark" viewBox="0 0 330 190" aria-hidden="true">
+    <text x="178" y="124" text-anchor="middle" font-size="146" letter-spacing="-3" fill="currentColor" ${T}>117</text>
+    <path class="as" d="M62 160 C100 146 132 172 178 160 S252 148 296 160" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="af" d="M296 152.5 C299 157 302 160 302 163.4 A6 6 0 0 1 290 163.4 C290 160 293 157 296 152.5Z" transform="translate(0 -1.5)"/>
+    <g transform="translate(62 160) rotate(-34)">
+      <rect x="-6.5" y="-84" width="13" height="40" rx="1.5" fill="currentColor"/>
+      <path d="M-6.5 -76H6.5M-6.5 -68H6.5M-6.5 -60H6.5" stroke="var(--bg)" stroke-width="1.4"/>
+      <path d="M-3.6 -44H3.6L1.3 -9H-1.3Z" fill="currentColor"/>
+      <path d="M-1.3 -9H1.3L0 0Z" fill="currentColor"/>
+    </g>
+  </svg>`; };
+
+  // 3. Медальон: кольцо из точек (дотворк), свет сверху справа
+  const mark3 = () => { ++uid;
+    let dots = '';
+    const ring = (n, r, rMin, rMax, shift) => { for (let i = 0; i < n; i++) {
+      const a = (i + shift) / n * Math.PI * 2, light = Math.cos(a + Math.PI * .25); // 1 — на свету (сверху справа)
+      const rr = rMin + (rMax - rMin) * (1 - (light + 1) / 2);
+      dots += `<circle cx="${(100 + Math.cos(a) * r).toFixed(2)}" cy="${(100 + Math.sin(a) * r).toFixed(2)}" r="${rr.toFixed(2)}"/>`; } };
+    ring(96, 92, .5, 2.5, 0); ring(78, 82, .4, 1.6, .5);
+    return `
+  <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="af">${dots}</g>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="100" cy="100" r="67.5" fill="none" stroke="currentColor" stroke-width=".6"/>
+    <path class="af" d="M100 49l4 5-4 5-4-5z"/>
+    <text x="100" y="121" text-anchor="middle" font-size="66" letter-spacing="-1.5" fill="currentColor" ${T}>117</text>
+    <path d="M70 140H130" stroke="currentColor" stroke-width="1"/>
+    <path class="af" d="M100 144l3 3.5-3 3.5-3-3.5z"/>
+  </svg>`; };
+
+  // 4. Две иглы: единицы заменены иглами, кончики окунуты в краску
+  const needle = cx => `
+    <path fill="currentColor" d="M${cx-8} 46H${cx+8}V132H${cx-8}Z"/>
+    <path fill="currentColor" d="M${cx-8} 46C${cx-15} 51 ${cx-24} 55 ${cx-31} 57V65C${cx-22} 64 ${cx-14} 61 ${cx-8} 58Z"/>
+    <path class="af" d="M${cx-8} 132C${cx-8} 146 ${cx-2.2} 150 ${cx-1.5} 162L${cx} 186L${cx+1.5} 162C${cx+2.2} 150 ${cx+8} 146 ${cx+8} 132Z"/>
+    <path d="M${cx-8} 122H${cx+8}" stroke="var(--bg)" stroke-width="1.6"/>`;
+  const mark4 = () => { ++uid; return `
+  <svg class="mark" viewBox="0 0 300 200" aria-hidden="true">
+    ${needle(70)}${needle(130)}
+    <text x="168" y="131" font-size="120" letter-spacing="-2" fill="currentColor" ${T}>7</text>
+  </svg>`; };
+
+  const wm = (row) => `<div class="wm"><b>СТОСЕМНАДЦАТЬ</b><i class="rule"><span></span></i><small>ТАТУ-СТУДИЯ · СЕРПУХОВ</small></div>`;
+  const lock = (mk, row) => `<div class="lock${row ? ' row' : ''}">${mk()}${wm()}</div>`;
+  const use = mk => `<div class="use"><div style="width:2.75rem">${mk()}</div><div class="hd">${mk()}<span>Стосемнадцать</span></div></div>`;
+
+  const variants = [
+    { t: '1. Штриховка', d: 'Цифры 117 заштрихованы, как на гравюре. Та же штриховка ложится в тату как тень. Акцентом идёт перекрёстная штриховка в тени.', mk: mark1, row: false },
+    { t: '2. Линия', d: 'Игла ведёт одну линию под цифрами и оставляет каплю краски. Знак работает как подпись мастера.', mk: mark2, row: false },
+    { t: '3. Медальон из точек', d: 'Кольцо из точек разного размера. Так в тату делают дотворк. Свет падает сверху справа, как на фото со статуей.', mk: mark3, row: true },
+    { t: '4. Две иглы', d: 'Обе единицы стали иглами, кончики окунуты в краску. Цифры читаются сразу, а тату вшито в сами буквы.', mk: mark4, row: false }
+  ];
+
+  document.getElementById('sheet').innerHTML = variants.map(v => `
+    <section class="var">
+      <h2>${v.t}</h2>
+      <p>${v.d}</p>
+      <div class="pair">
+        ${['dark', 'light'].map(m => `<div class="panel ${m}">${lock(v.mk, v.row)}${use(v.mk)}</div>`).join('')}
+      </div>
+    </section>`).join('');
+
+  const btns = [...document.querySelectorAll('.pal button')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    document.body.dataset.pal = b.dataset.pal;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+})();
+</script>
+</body>
+</html>
