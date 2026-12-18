@@ -7,6 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const isMasterPage = document.body.classList.contains('page-master');
   const isStylePage = document.body.classList.contains('page-style');
+  const isArticle = document.body.classList.contains('page-article');
   const now = () => performance.now();
 
   /* Скорость за последние ~100 мс (пикселей в миллисекунду) */
@@ -86,10 +87,14 @@
       </a></li>`).join('');
   }
 
-  /* ---------- Запись: выбор мастера, у каждого своя ссылка на его Telegram ---------- */
+  /* ---------- Запись: выбор мастера, короткая анкета, готовый текст уходит в Telegram мастера ---------- */
   const TG_ICON = '<svg class="pick__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.4 2.9 11.6c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.8.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.5 13.6l9.9-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.5z"/></svg>';
+  const PLACES = ['Предплечье', 'Плечо', 'Кисть', 'Спина', 'Грудь', 'Нога', 'Шея', 'Другое'];
+  const SIZES = ['До 10 см', '10–20 см', 'Больше 20 см', 'Пока не знаю'];
+  const REFS = { 'Пришлю в чате': 'Референсы пришлю в чате', 'Референсов пока нет': 'Референсов пока нет' };
+  const STEPS = 4;
   const pickHtml = M.map(m => `
-    <li><a class="pick__item" href="${m.book}" target="_blank" rel="noopener">
+    <li><a class="pick__item" data-m="${m.id}" href="${m.book}" target="_blank" rel="noopener">
       <span class="pick__ph${m.portrait ? '' : ' pick__ph--empty'}">${m.portrait
         ? `<img src="${m.portrait}" alt="" width="112" height="112" loading="lazy" decoding="async">`
         : `<span aria-hidden="true">${m.short[0]}</span>`}</span>
@@ -102,41 +107,118 @@
   dlg.className = 'pick';
   dlg.setAttribute('aria-labelledby', 'pickTitle');
   dlg.innerHTML = `
-    <button type="button" class="pick__x" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="pick__box">
-      <h2 class="pick__h" id="pickTitle">Выберите мастера</h2>
-      <p class="pick__lead">Откроется Telegram. Напишите, что хотите набить: идею, размер, место на теле. Консультация бесплатная.</p>
-      <ul class="pick__list">${pickHtml}</ul>
-      <p class="pick__alt">Или позвоните: <a href="tel:+79773577935">+7 (977) 357-79-35</a></p>
-    </div>`;
+    <button type="button" class="pick__x" data-act="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="pick__box" id="pickBox"></div>`;
   document.body.append(dlg);
+  const box = $('#pickBox', dlg);
+  const brief = { m: null, step: 0, idea: '', place: '', size: '', refs: '', sent: false };
+
+  const listView = () => `
+    <h2 class="pick__h" id="pickTitle" tabindex="-1">Выберите мастера</h2>
+    <p class="pick__lead">Ответьте на четыре коротких вопроса, и готовое сообщение уйдёт мастеру в Telegram. Консультация бесплатная.</p>
+    <ul class="pick__list">${pickHtml}</ul>
+    <p class="pick__alt">Или позвоните: <a href="tel:+79773577935">+7 (977) 357-79-35</a></p>`;
+  const msgText = () => {
+    const b = brief, idea = b.idea.trim().replace(/[.!\s]+$/, '') || 'пока не определился с идеей';
+    return `Здравствуйте, ${b.m.short}! Хочу татуировку: ${idea.charAt(0).toLowerCase() + idea.slice(1)}. Место: ${b.place.toLowerCase()}. Размер: ${b.size.toLowerCase()}. ${REFS[b.refs]}. Когда можно записаться?`;
+  };
+  const chips = (label, list, cur) => `<div class="pick__chips" role="radiogroup" aria-label="${label}">${list.map(v => `<button type="button" class="chip${v === cur ? ' is-on' : ''}" role="radio" aria-checked="${v === cur}" data-v="${v}">${v}</button>`).join('')}</div>`;
+  const briefView = () => {
+    const b = brief, n = b.step;
+    const dots = `<div class="pick__dots" aria-hidden="true">${Array.from({ length: STEPS }, (_, k) => `<span${k <= n ? ' class="on"' : ''}></span>`).join('')}</div>`;
+    const skip = `<p class="pick__alt"><a href="${b.m.book}" target="_blank" rel="noopener">Написать ${b.m.short} без анкеты</a></p>`;
+    if (b.sent) return `
+      <h2 class="pick__h" id="pickTitle" tabindex="-1">Текст скопирован</h2>
+      <p class="pick__lead">Telegram открылся в новой вкладке. В чате с мастером ${b.m.short} вставьте текст и отправьте. Если чат не открылся, нажмите кнопку ниже.</p>
+      <div class="pick__nav"><a class="btn" href="${b.m.book}" target="_blank" rel="noopener">Открыть Telegram</a><button type="button" class="btn btn--ghost" data-act="close">Закрыть</button></div>`;
+    const heads = ['Что хотите набить?', 'Где будет татуировка?', 'Какой размер?', 'Есть референсы?'];
+    let body = '';
+    if (n === 0) body = `<textarea class="pick__ta" rows="4" placeholder="Например: дракон на плечо, чёрная графика" aria-label="Что хотите набить"></textarea><button type="button" class="chip" data-idea-skip>Пока не знаю, нужен совет</button>`;
+    if (n === 1) body = chips('Место на теле', PLACES, b.place);
+    if (n === 2) body = chips('Размер', SIZES, b.size);
+    if (n === 3) body = chips('Референсы', Object.keys(REFS), b.refs) + `<label class="pick__cap" for="pickMsg">Сообщение мастеру</label><textarea class="pick__ta pick__msg" id="pickMsg" rows="5" readonly></textarea>`;
+    return `
+      ${dots}
+      <p class="pick__cap">Мастер ${b.m.short} · шаг ${n + 1} из ${STEPS}</p>
+      <h2 class="pick__h" id="pickTitle" tabindex="-1">${heads[n]}</h2>
+      ${body}
+      <p class="pick__err" id="pickErr" role="alert" hidden></p>
+      <div class="pick__nav">
+        <button type="button" class="btn btn--ghost" data-act="back">Назад</button>
+        <button type="button" class="btn" data-act="${n === STEPS - 1 ? 'send' : 'next'}">${n === STEPS - 1 ? 'Скопировать и открыть Telegram' : 'Дальше'}</button>
+      </div>
+      ${skip}`;
+  };
+  const render = focus => {
+    box.innerHTML = brief.m ? briefView() : listView();
+    if (brief.m && !brief.sent) {
+      const ta = $('.pick__ta:not(.pick__msg)', box); if (ta) ta.value = brief.idea;
+      const mg = $('#pickMsg', box); if (mg && brief.refs) mg.value = msgText();
+    }
+    box.scrollTop = 0;
+    if (focus) $('#pickTitle', box)?.focus({ preventScroll: true });
+  };
+  const showErr = t => { const e = $('#pickErr', box); e.textContent = t; e.hidden = false; };
+  const startBrief = id => {
+    Object.assign(brief, { m: byId[id], step: 0, idea: '', place: '', size: '', refs: '', sent: false });
+    openPick(true);
+  };
   let pickTimer;
-  const openPick = () => {
+  function openPick(keepBrief) {
     clearTimeout(pickTimer);
+    if (!keepBrief) brief.m = null;
     dlg.classList.remove('is-closing');
+    render(false);
     if (!dlg.open) dlg.showModal();
     document.documentElement.classList.add('has-pick');
-    $('.pick__box', dlg).scrollTop = 0;
-  };
+    $('#pickTitle', box)?.focus({ preventScroll: true });
+  }
   const closePick = () => {
     if (!dlg.open || dlg.classList.contains('is-closing')) return;
     dlg.classList.add('is-closing');
     pickTimer = setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); document.documentElement.classList.remove('has-pick'); }, reduce.matches ? 0 : 180);
   };
-  // любая кнопка «Записаться» открывает выбор мастера; без скрипта она ведёт к блоку «Запись»
+  // любая кнопка «Записаться» открывает окно; без скрипта она ведёт к блоку «Запись»
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button) return;
-    const a = e.target.closest('a[href$="#book"]');
-    if (!a) return;
-    e.preventDefault(); openPick();
+    const item = e.target.closest('.pick__item');
+    if (item) { e.preventDefault(); return startBrief(item.dataset.m); }
+    if (e.target.closest('a[href$="#book"]')) { e.preventDefault(); openPick(false); }
+  });
+  box.addEventListener('input', e => { if (e.target.matches('.pick__ta:not(.pick__msg)')) brief.idea = e.target.value; });
+  box.addEventListener('click', e => {
+    const chip = e.target.closest('[data-v]');
+    if (chip) {
+      const key = ['place', 'size', 'refs'][brief.step - 1];
+      brief[key] = chip.dataset.v;
+      $$('[data-v]', box).forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-checked', String(on)); });
+      const err = $('#pickErr', box); if (err) err.hidden = true;
+      const mg = $('#pickMsg', box); if (mg && brief.refs) mg.value = msgText();
+      return;
+    }
+    if (e.target.closest('[data-idea-skip]')) { brief.idea = ''; brief.step = 1; return render(true); }
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'close') return closePick();
+    if (act === 'back') { if (brief.step === 0) { brief.m = null; } else brief.step--; return render(true); }
+    if (act === 'next') {
+      if (brief.step === 0 && !brief.idea.trim()) return showErr('Напишите идею или нажмите «Пока не знаю».');
+      if (brief.step === 1 && !brief.place) return showErr('Выберите место на теле.');
+      if (brief.step === 2 && !brief.size) return showErr('Выберите размер.');
+      brief.step++; return render(true);
+    }
+    if (act === 'send') {
+      if (!brief.refs) return showErr('Выберите один из вариантов.');
+      const text = msgText();
+      navigator.clipboard?.writeText(text).catch(() => {}); // не вышло: текст остаётся в поле выше, его можно скопировать вручную
+      window.open(brief.m.book, '_blank', 'noopener');
+      brief.sent = true; return render(true);
+    }
   });
   dlg.addEventListener('click', e => {
     if (e.target.closest('.pick__x')) return closePick();
-    const r = dlg.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePick();
+    if (e.target === dlg) closePick(); // нажатие мимо окна попадает на сам dialog, клик с клавиатуры (Enter на кнопке) сюда не попадает
   });
   dlg.addEventListener('cancel', e => { e.preventDefault(); closePick(); });
-
   /* ---------- Страница мастера: портрет, текст, его работы ---------- */
   if (isMasterPage && current) {
     document.title = `${current.name}: тату-мастер — СТОСЕМНАДЦАТЬ`;
@@ -149,7 +231,7 @@
     $('#mStyles').innerHTML = current.styles.length ? `<b>Стили:</b> ${current.styles.join(', ')}` : '';
     $('#mCta').textContent = `Записаться к мастеру: ${current.short}`;
     $('#mCta').href = current.book;
-    $('#mCta').target = '_blank'; $('#mCta').rel = 'noopener';
+    $('#mCta').addEventListener('click', e => { e.preventDefault(); startBrief(current.id); });
     const ln = $('#mLinks');
     if (ln) ln.innerHTML = (current.links || []).map(l => `<a class="chip" href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join('');
   }
@@ -215,6 +297,9 @@
     $('#styleAbout').innerHTML = `<p class="sabout__lead">${st.about.lead}</p>
       <div class="sabout__body">${st.about.p.map(t => `<p>${t}</p>`).join('')}</div>`;
     $('#styleOthers').innerHTML = styleCards(S.filter(g => g.id !== st.id));
+    // вопросы и ответы: первый про сам стиль, остальные общие для всех стилей
+    const faq = [{ q: `Кто в студии работает в стиле «${st.name}»?`, a: 'Мастера этого стиля показаны выше. Нажмите «Посмотреть работы» у любого из них.' }, ...(window.FAQ || [])];
+    $('#styleFaq').innerHTML = faq.map(f => `<details class="faq__item"><summary>${f.q}</summary><p>${f.a}${f.more ? ` <a href="article.html?a=${f.more.id}">${f.more.t}</a>` : ''}</p></details>`).join('');
     // полоска со всеми стилями вверху страницы: текущий подсвечен и стоит по центру
     const snav = $('#styleNav');
     snav.innerHTML = `<div class="snav__in">${S.map(g => `<a class="chip" href="style.html?s=${g.id}"${g.id === st.id ? ' aria-current="page"' : ''}>${g.name}</a>`).join('')}</div>`;
@@ -228,6 +313,23 @@
       $('#mworks-h').hidden = false;
       moreBtn.addEventListener('click', renderMore);
     }
+  }
+  /* ---------- Журнал: карточки на главной и страница статьи ---------- */
+  const ART = window.ARTICLES || [];
+  const jcards = items => items.map(a => `
+      <li><a class="jcard" href="article.html?a=${a.id}">
+        <span class="jcard__n">0${ART.indexOf(a) + 1}</span><span class="jcard__tag">${a.tag}</span>
+        <span class="jcard__t">${a.title}</span><span class="jcard__l">${a.lead}</span><span class="jcard__go">Читать</span>
+      </a></li>`).join('');
+  const jhome = $('#journalCards');
+  if (jhome) jhome.innerHTML = jcards(ART);
+  if (isArticle) {
+    const art = ART.find(x => x.id === new URLSearchParams(location.search).get('a')) || ART[0];
+    document.title = `${art.title} — СТОСЕМНАДЦАТЬ`;
+    $('#crumbArticle').textContent = art.title; $('#articleTag').textContent = art.tag;
+    $('#articleTitle').textContent = art.title; $('#articleLead').textContent = art.lead;
+    $('#articleBody').innerHTML = art.sections.map(s => `<h2 class="article__h">${s.h}</h2><ul class="article__list">${s.items.map(t => `<li>${t}</li>`).join('')}</ul>`).join('');
+    $('#articleOthers').innerHTML = jcards(ART.filter(x => x.id !== art.id));
   }
   /* Главная: карточки стилей ведут на страницы стилей */
   const cards = $('#styleCards');
@@ -292,7 +394,7 @@
   lbImg.addEventListener('pointerup', endLb);
   lbImg.addEventListener('pointercancel', endLb);
 
-  if (isMasterPage || isStylePage || stylesWrap) return;
+  if (isMasterPage || isStylePage || isArticle || stylesWrap) return;
 
   /* ---------- Отзывы ---------- */
   const feat = $('#revFeature'), who = $('#revWho'), revBox = $('.reviews__feature'), revList = $('#revList');

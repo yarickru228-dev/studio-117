@@ -38,28 +38,23 @@
   <nav class="crumbs" aria-label="Хлебные крошки">
     <a href="index.html">Главная</a><span aria-hidden="true">»</span><a href="index.html#masters">Мастера</a><span aria-hidden="true">»</span><span id="crumbName" aria-current="page"></span>
   </nav>
-  <h1 class="mpage__title" id="mTitle"></h1>
-
-  <section class="mhero">
-    <figure class="mhero__ph" id="mPhoto"></figure>
-    <div class="mhero__txt">
-      <p id="mBio"></p>
+  <div class="mlayout">
+    <aside class="mside">
+      <figure class="mhero__ph" id="mPhoto"></figure>
+      <h1 class="mside__title" id="mTitle"></h1>
       <p class="mhero__row" id="mStyles"></p>
+      <p id="mBio"></p>
       <p class="mhero__links" id="mLinks"></p>
       <a class="btn" id="mCta" href="index.html#book">Записаться к мастеру</a>
-    </div>
-  </section>
+    </aside>
 
-  <section class="mworks" aria-labelledby="mworks-h">
-    <div class="banner">
-      <img src="img/studio/y158.jpg" alt="" loading="lazy" decoding="async">
-      <h2 id="mworks-h" class="sec-title">Работы мастера</h2>
-    </div>
-    <div class="grid" id="worksGrid"></div>
-    <p class="mworks__empty" id="worksEmpty" hidden>Портфолио появится здесь после согласования с мастером.</p>
-    <div class="works__more"><button type="button" class="btn" id="worksMore" hidden>Загрузить ещё</button></div>
-  </section>
-
+    <section class="mworks" aria-labelledby="mworks-h">
+      <h2 id="mworks-h" class="sblock__h">Работы мастера</h2>
+      <div class="grid grid--master" id="worksGrid"></div>
+      <p class="mworks__empty" id="worksEmpty" hidden>Портфолио появится здесь после согласования с мастером.</p>
+      <div class="works__more"><button type="button" class="btn" id="worksMore" hidden>Загрузить ещё</button></div>
+    </section>
+  </div>
   <section class="others" aria-labelledby="others-h">
     <div class="banner">
       <img src="img/studio/y035.jpg" alt="" loading="lazy" decoding="async">
