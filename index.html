@@ -137,7 +137,7 @@
     <div class="rent__text">
       <p>Студия сдаёт рабочие места мастерам. Напишите, в каком стиле вы работаете, и пришлите примеры работ.</p>
       <p>Условия обсудим лично.</p>
-      <a class="btn" href="#book" data-topic="rent">Узнать об аренде</a>
+      <a class="btn" href="https://t.me/martinovvn" target="_blank" rel="noopener">Узнать об аренде</a>
     </div>
   </div>
 </section>
@@ -148,8 +148,18 @@
     <img src="img/studio/studio-01.jpg" alt="" loading="lazy" decoding="async">
     <h2 id="cert-h" class="sec-title">Подарочный сертификат</h2>
   </div>
-  <p>Подарочные сертификаты студии сделаны из натуральной кожи. Оставьте заявку, и мы свяжемся с вами.</p>
-  <a class="btn btn--ghost" href="#book" data-topic="cert">Заказать сертификат</a>
+  <p>Подарочные сертификаты студии сделаны из натуральной кожи. Напишите нам в Telegram, и мы расскажем, как заказать.</p>
+  <a class="btn btn--ghost" href="https://t.me/martinovvn" target="_blank" rel="noopener">Заказать сертификат</a>
+</section>
+
+<!-- МАГАЗИН -->
+<section class="sec shop" id="shop" aria-labelledby="shop-h">
+  <div class="banner">
+    <img src="img/studio/studio-04.jpg" alt="" loading="lazy" decoding="async">
+    <h2 id="shop-h" class="sec-title">Магазин</h2>
+  </div>
+  <p>Скоро откроем магазин для клиентов: обезболивающее, заживляющая плёнка и набор для заживления.</p>
+  <a class="btn btn--ghost" href="https://t.me/tattoostore117" target="_blank" rel="noopener">Магазин в Telegram</a>
 </section>
 
 <!-- ЗАПИСЬ -->
@@ -158,33 +168,8 @@
     <img src="img/studio/y034.jpg" alt="" loading="lazy" decoding="async">
     <h2 id="book-h" class="sec-title">Запись</h2>
   </div>
-  <p class="book__lead">Напишите, что хотите набить. Если идеи пока нет, всё равно оставьте контакт: мы свяжемся и подберём мастера.</p>
-  <form class="form" id="bookForm" novalidate>
-    <div class="form__progress" aria-hidden="true"><span></span><span></span><span></span></div>
-    <fieldset class="step is-on" data-step="1">
-      <legend class="sr">Шаг 1. Контакты</legend>
-      <label class="field"><span>Как вас зовут</span><input name="name" autocomplete="name" enterkeyhint="next" required></label>
-      <label class="field"><span>Телефон или @ник в Telegram</span><input name="contact" inputmode="text" autocomplete="tel" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required></label>
-    </fieldset>
-    <fieldset class="step" data-step="2">
-      <legend class="sr">Шаг 2. Мастер и идея</legend>
-      <label class="field"><span>Мастер</span>
-        <select name="master" id="masterSelect"><option value="">Не знаю, подскажите</option></select>
-      </label>
-      <label class="field"><span>Что хотите набить</span><textarea name="idea" rows="4" placeholder="Идея, размер, место на теле, примеры"></textarea></label>
-    </fieldset>
-    <fieldset class="step" data-step="3">
-      <legend class="sr">Шаг 3. Согласие</legend>
-      <label class="check"><input type="checkbox" name="consent" required><span>Согласен(на) на обработку персональных данных по <a href="#privacy">политике конфиденциальности</a></span></label>
-      <p class="form__hint">Мы свяжемся с вами по указанному контакту.</p>
-    </fieldset>
-    <div class="form__nav">
-      <button type="button" class="btn btn--ghost" data-prev hidden>Назад</button>
-      <button type="button" class="btn" data-next>Далее</button>
-      <button type="submit" class="btn" data-submit>Отправить заявку</button>
-    </div>
-    <p class="form__ok" id="formOk" role="status" hidden>Спасибо! Заявка принята. В прототипе она никуда не отправляется.</p>
-  </form>
+  <p class="book__lead">Выберите мастера и напишите ему в Telegram: идею, размер, место на теле и примеры. Консультация бесплатная. Если не знаете, к кому идти, напишите владельцу студии Николаю.</p>
+  <ul class="pick__list pick__list--grid" data-pick-list></ul>
   <p class="book__alt">Или позвоните: <a href="tel:+79773577935">+7 (977) 357-79-35</a></p>
 </section>
 
@@ -205,6 +190,7 @@
       <p class="foot__h">Связь</p>
       <p><a href="tel:+79773577935">+7 (977) 357-79-35</a></p>
       <p><a href="https://t.me/tattoostudio117" target="_blank" rel="noopener">Telegram студии</a></p>
+      <p><a href="https://t.me/tattoostore117" target="_blank" rel="noopener">Магазин в Telegram</a></p>
     </div>
   </div>
   <p class="foot__legal" id="privacy">Реквизиты и политика конфиденциальности появятся здесь перед запуском. © 2026 СТОСЕМНАДЦАТЬ</p>

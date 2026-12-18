@@ -2,26 +2,35 @@
 // Тексты о мастерах — черновик по стилям из их каналов; опыт и биографии уточняются у мастеров.
 window.MASTERS = [
   { id: 'nikolay', name: 'Николай Мартынов', short: 'Николай', role: 'Владелец студии', styles: [], count: 0,
-    portrait: 'img/portraits/nikolay.jpg', tg: 'https://t.me/mrtnvtt',
+    portrait: 'img/portraits/nikolay.jpg', tg: 'https://t.me/mrtnvtt', book: 'https://t.me/martinovvn',
+    hint: 'Владелец студии. Если не знаете, к кому идти',
+    links: [
+      { t: 'Telegram-канал', u: 'https://t.me/mrtnvtt' },
+      { t: 'Эскизы', u: 'https://t.me/mrtnvttt' },
+      { t: 'Instagram', u: 'https://www.instagram.com/mrtnv.tt/' }
+    ],
     bio: 'Владелец студии. Открыл её в феврале 2026 года в особняке XIX века в историческом центре Серпухова. Свои работы и стиль добавим после согласования с ним.' },
   { id: 'liza', name: 'Лиза', short: 'Лиза', role: 'Мастер', styles: ['Блэкворк', 'Нео-трайбал', 'Сигилизм'], count: 7,
-    portrait: 'img/portraits/liza.jpg', tg: 'https://t.me/krasss_tattoo',
+    portrait: 'img/portraits/liza.jpg', tg: 'https://t.me/krasss_tattoo', book: 'https://t.me/farfelle66',
     bio: 'Делает крупные чёрные работы на руках и плечах: блэкворк, нео-трайбал, киберсигилизм. Раньше работала с тонкой линией, леттерингом и цветами.' },
   { id: 'dima', name: 'Дима', short: 'Дима', role: 'Мастер', styles: ['Гравюра', 'Графика', 'Надписи'], count: 16,
-    portrait: 'img/portraits/dima.jpg', tg: 'https://t.me/dimatattoo117',
+    portrait: 'img/portraits/dima.jpg', tg: 'https://t.me/dimatattoo117', book: 'https://t.me/dimatattoo117', /* нужно уточнить: личный Telegram Димы для записи, пока ведёт на канал */
     bio: 'С осени 2025 года делает упор на гравюру. Рисует графику и надписи, берёт рукава и перекрытия старых татуировок. К рукаву готовит концепт и показывает его на 3D-модели.' },
   { id: 'ulyana', name: 'Ульяна', short: 'Ульяна', role: 'Мастер', styles: ['Чёрные работы', 'Рептилии'], count: 16,
-    portrait: 'img/portraits/ulyana.jpg', tg: 'https://t.me/urdrtattoo',
+    portrait: 'img/portraits/ulyana.jpg', tg: 'https://t.me/urdrtattoo', book: 'https://t.me/urdr_r',
     bio: 'Любит змей, рептилий и драконов. Делает чёрные работы и контуры, рукава, небольшие татуировки и перекрытия.' },
   { id: 'alya', name: 'Аля', short: 'Аля', role: 'Мастер', styles: ['Грейвош', 'Олдскул', 'Аниме', 'Готика'], count: 17,
-    portrait: 'img/portraits/alya.jpg', tg: 'https://t.me/pixelmalinkatattoo',
+    portrait: 'img/portraits/alya.jpg', tg: 'https://t.me/pixelmalinkatattoo', book: 'https://t.me/pixel_malinka',
     bio: 'Работает в грейвоше, олдскуле, аниме и готике. Делает парные татуировки и надписи, берёт коррекции чужих работ.' },
   { id: 'sasha', name: 'Саша', short: 'Саша', role: 'Мастер', styles: ['Графика', 'Тёмная абстракция', 'Мини', 'Фрихенд'], count: 17,
-    portrait: 'img/portraits/sasha.jpg', tg: 'https://t.me/duh_tattooh',
+    portrait: 'img/portraits/sasha.jpg', tg: 'https://t.me/duh_tattooh', book: 'https://t.me/DUH_MOREI',
     bio: 'Рисует графику с анатомией и тёмную абстракцию, работает фрихендом. Делает мини-тату и каллиграфию. Серии работ называет, например, Afterimage и Dissolution.' },
   { id: 'zaitsev', name: 'Никита Зайцев', short: 'Никита', role: 'Мастер', styles: ['Киберсигилизм', 'Абстракция'], count: 24,
-    portrait: null, tg: 'https://t.me/zaitsevtttoo',
-    bio: 'С чёрным работает 6–7 лет. Делает графику, киберсигилизм и большую абстракцию, а ещё японский стиль в своей трактовке.' }
+    portrait: null, tg: 'https://t.me/zaitsevtttoo', book: 'https://t.me/zaitsevttt',
+    bio: 'С чёрным работает 6–7 лет. Делает графику, киберсигилизм и большую абстракцию, а ещё японский стиль в своей трактовке.' },
+  { id: 'anton', name: 'Антон', short: 'Антон', role: 'Мастер', styles: [], count: 0,
+    portrait: null, tg: 'https://t.me/Zubaner', book: 'https://t.me/Zubaner',
+    bio: 'Мастер студии. Стиль и работы добавим после разговора с ним.' }
 ];
 
 window.REVIEWS = [

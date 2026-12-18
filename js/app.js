@@ -86,6 +86,57 @@
       </a></li>`).join('');
   }
 
+  /* ---------- Запись: выбор мастера, у каждого своя ссылка на его Telegram ---------- */
+  const TG_ICON = '<svg class="pick__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.4 2.9 11.6c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.8.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.5 13.6l9.9-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.5z"/></svg>';
+  const pickHtml = M.map(m => `
+    <li><a class="pick__item" href="${m.book}" target="_blank" rel="noopener">
+      <span class="pick__ph${m.portrait ? '' : ' pick__ph--empty'}">${m.portrait
+        ? `<img src="${m.portrait}" alt="" width="112" height="112" loading="lazy" decoding="async">`
+        : `<span aria-hidden="true">${m.short[0]}</span>`}</span>
+      <span class="pick__txt"><b>${m.name}</b><small>${m.styles.length ? m.styles.join(' · ') : (m.hint || m.role)}</small></span>
+      ${TG_ICON}
+    </a></li>`).join('');
+  $$('[data-pick-list]').forEach(el => { el.innerHTML = pickHtml; });
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'pick';
+  dlg.setAttribute('aria-labelledby', 'pickTitle');
+  dlg.innerHTML = `
+    <button type="button" class="pick__x" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="pick__box">
+      <h2 class="pick__h" id="pickTitle">Выберите мастера</h2>
+      <p class="pick__lead">Откроется Telegram. Напишите, что хотите набить: идею, размер, место на теле. Консультация бесплатная.</p>
+      <ul class="pick__list">${pickHtml}</ul>
+      <p class="pick__alt">Или позвоните: <a href="tel:+79773577935">+7 (977) 357-79-35</a></p>
+    </div>`;
+  document.body.append(dlg);
+  let pickTimer;
+  const openPick = () => {
+    clearTimeout(pickTimer);
+    dlg.classList.remove('is-closing');
+    if (!dlg.open) dlg.showModal();
+    document.documentElement.classList.add('has-pick');
+    $('.pick__box', dlg).scrollTop = 0;
+  };
+  const closePick = () => {
+    if (!dlg.open || dlg.classList.contains('is-closing')) return;
+    dlg.classList.add('is-closing');
+    pickTimer = setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); document.documentElement.classList.remove('has-pick'); }, reduce.matches ? 0 : 180);
+  };
+  // любая кнопка «Записаться» открывает выбор мастера; без скрипта она ведёт к блоку «Запись»
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button) return;
+    const a = e.target.closest('a[href$="#book"]');
+    if (!a) return;
+    e.preventDefault(); openPick();
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target.closest('.pick__x')) return closePick();
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePick();
+  });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closePick(); });
+
   /* ---------- Страница мастера: портрет, текст, его работы ---------- */
   if (isMasterPage && current) {
     document.title = `${current.name}: тату-мастер — СТОСЕМНАДЦАТЬ`;
@@ -96,9 +147,11 @@
       : `<span aria-hidden="true">${current.short[0]}</span>`;
     $('#mBio').textContent = current.bio;
     $('#mStyles').innerHTML = current.styles.length ? `<b>Стили:</b> ${current.styles.join(', ')}` : '';
-    const href = `index.html#book`;
     $('#mCta').textContent = `Записаться к мастеру: ${current.short}`;
-    $('#mCta').href = href;
+    $('#mCta').href = current.book;
+    $('#mCta').target = '_blank'; $('#mCta').rel = 'noopener';
+    const ln = $('#mLinks');
+    if (ln) ln.innerHTML = (current.links || []).map(l => `<a class="chip" href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join('');
   }
 
   /* ---------- Работы ---------- */
@@ -335,41 +388,4 @@
   new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { inkShown = true; drawInk(true); io.disconnect(); } }, { threshold: .6 }).observe(revBox);
   let inkW = revBox.offsetWidth;
   addEventListener('resize', () => { if (inkShown && Math.abs(revBox.offsetWidth - inkW) > 2) { inkW = revBox.offsetWidth; drawInk(false); } });
-
-  /* ---------- Форма: шаги на телефоне ---------- */
-  const form = $('#bookForm'), steps = $$('.step', form), dots = $$('.form__progress span', form);
-  const next = $('[data-next]', form), prevB = $('[data-prev]', form);
-  const sel = $('#masterSelect');
-  M.forEach(m => sel.insertAdjacentHTML('beforeend', `<option value="${m.id}">${m.name}</option>`));
-  let step = 0;
-  const syncSteps = () => {
-    const on = mobile.matches; form.classList.toggle('is-steps', on);
-    if (!on) { steps.forEach(s => s.classList.add('is-on')); return; }
-    steps.forEach((s, i) => s.classList.toggle('is-on', i === step));
-    dots.forEach((d, i) => d.classList.toggle('on', i <= step));
-    prevB.hidden = step === 0; form.classList.toggle('last', step === steps.length - 1);
-  };
-  const valid = scope => {
-    let ok = true;
-    $$('[required]', scope).forEach(f => {
-      const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim();
-      f.setAttribute('aria-invalid', String(bad)); if (bad) ok = false;
-    });
-    return ok;
-  };
-  next.addEventListener('click', () => { if (valid(steps[step])) { step++; syncSteps(); steps[step].querySelector('input,select,textarea')?.focus({ preventScroll: true }); } });
-  prevB.addEventListener('click', () => { step--; syncSteps(); });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!valid(form)) { if (mobile.matches) { step = steps.findIndex(s => !valid(s)); syncSteps(); } return; }
-    form.querySelectorAll('fieldset, .form__nav, .form__progress').forEach(n => n.hidden = true);
-    $('#formOk').hidden = false;
-  });
-  mobile.addEventListener('change', syncSteps); syncSteps();
-
-  // «Аренда» и «Сертификат» подставляют тему в форму
-  $$('[data-topic]').forEach(a => a.addEventListener('click', () => {
-    const t = { rent: 'Хочу узнать об аренде рабочего места.', cert: 'Хочу заказать подарочный сертификат.' }[a.dataset.topic];
-    const ta = $('textarea[name=idea]', form); if (t && !ta.value) ta.value = t;
-  }));
 })();
