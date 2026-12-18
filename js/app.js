@@ -77,12 +77,12 @@
   const mList = $('#mastersList');
   if (mList) {
     const items = M.filter(m => !current || m.id !== current.id);
-    mList.innerHTML = items.map(m => `
+    mList.innerHTML = items.map((m, i) => `
       <li><a class="mcard" href="master.html?m=${m.id}">
         <span class="mcard__ph${m.portrait ? '' : ' mcard__ph--empty'}">${m.portrait
           ? `<img src="${m.portrait}" alt="Мастер ${m.name}" loading="lazy" decoding="async" width="320" height="320">`
           : `<span aria-hidden="true">${m.short[0]}</span>`}</span>
-        <span class="mcard__name">${m.name}</span>
+        <span class="mcard__name"><i class="no">${String(i + 1).padStart(2, '0')}</i>${m.name}</span>
         <span class="mcard__style">${m.styles.length ? m.styles.join(' · ') : m.role}</span>
       </a></li>`).join('');
   }
@@ -252,10 +252,10 @@
     grid.insertAdjacentHTML('beforeend', next.map((w, i) => itemHtml(w, shown + i)).join(''));
     shown += next.length; syncMore();
   };
-  const styleCards = S => S.map(g => `
+  const styleCards = S => S.map((g, i) => `
       <li><a class="scard" href="style.html?s=${g.id}">
         <span class="scard__ph"><img src="${g.cover}" alt="" loading="lazy" decoding="async" width="480" height="600"></span>
-        <span class="scard__name">${g.name}</span>
+        <span class="scard__name"><i class="no">${String(i + 1).padStart(2, '0')}</i>${g.name}</span>
       </a></li>`).join('');
   const setList = l => { shown = 0; grid.innerHTML = ''; list = l; renderMore(); };
 
@@ -323,6 +323,13 @@
       </a></li>`).join('');
   const jhome = $('#journalCards');
   if (jhome) jhome.innerHTML = jcards(ART);
+  const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); };
+  const metaText = {
+    masters: () => `${M.length} ${plural(M.length, 'человек', 'человека', 'человек')} в студии`,
+    works: () => { const S = window.WORK_STYLES || []; const n = S.reduce((a, g) => a + g.works.length, 0); return `${S.length} ${plural(S.length, 'стиль', 'стиля', 'стилей')} · ${n} ${plural(n, 'работа', 'работы', 'работ')}`; },
+    journal: () => `${ART.length} ${plural(ART.length, 'статья', 'статьи', 'статей')}`
+  };
+  $$('[data-meta]').forEach(el => { const f = metaText[el.dataset.meta]; if (f) el.textContent = f(); });
   if (isArticle) {
     const art = ART.find(x => x.id === new URLSearchParams(location.search).get('a')) || ART[0];
     document.title = `${art.title} — СТОСЕМНАДЦАТЬ`;
