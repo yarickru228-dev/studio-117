@@ -1,6 +1,18 @@
 /* Движение: заголовки блоков проявляются по буквам, у кнопок и ссылок буквы на миг меняются при наведении.
    Отключается при «уменьшить движение». Тексты для экранных дикторов не меняются: на элементе остаётся aria-label. */
 (() => {
+  /* ---------- Фото в фоне блоков: подгружаются заранее, но не все сразу ---------- */
+  const bgIo = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      obs.unobserve(en.target);
+      const img = new Image();
+      const url = new URL(en.target.dataset.bg, location.href).href; // путь считается от страницы, а не от файла стилей
+      img.onload = () => { en.target.style.setProperty('--bg-img', `url("${url}")`); en.target.classList.add('has-bg'); };
+      img.src = url;
+    });
+  }, { rootMargin: '700px 0px' });
+  document.querySelectorAll('[data-bg]').forEach(el => bgIo.observe(el));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
 
