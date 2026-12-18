@@ -204,7 +204,14 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 .sblock__h { margin: 0 0 1.25rem; font: 600 clamp(1.8rem, 3.6vw, 2.6rem)/1 var(--f-bebas); text-transform: uppercase; letter-spacing: .01em; }
 .grid--style { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 760px) { .sblock .mcards { width: 100%; margin: 0; grid-template-columns: repeat(auto-fill, minmax(12rem, 15rem)); justify-content: start; } }
-.worksPage { padding-bottom: clamp(3rem, 6vw, 6rem); }
+/* Полоска со всеми стилями вверху страницы стиля */
+.snav { position: sticky; top: var(--top); z-index: 20; margin-top: var(--top); background: rgb(21 21 21 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.snav__in { display: flex; gap: .5rem; padding: .7rem var(--pad); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.snav__in::-webkit-scrollbar { display: none; }
+.snav .chip { flex: none; display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
+.snav .chip[aria-current="page"] { background: var(--white); color: #000; border-color: var(--white); }
+.snav + .spage { padding-top: 1.5rem; }
+@media (min-width: 1100px) { .snav__in { justify-content: safe center; } }.worksPage { padding-bottom: clamp(3rem, 6vw, 6rem); }
 .stylenav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: min(100%, 60rem); margin: 0 auto clamp(2rem, 4vw, 3.5rem); }
 .stylenav .chip { display: inline-flex; align-items: center; text-decoration: none; }
 .style { width: min(100%, 64rem); margin: 0 auto clamp(2.5rem, 5vw, 4rem); }

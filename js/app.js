@@ -215,6 +215,11 @@
     $('#styleAbout').innerHTML = `<p class="sabout__lead">${st.about.lead}</p>
       <div class="sabout__body">${st.about.p.map(t => `<p>${t}</p>`).join('')}</div>`;
     $('#styleOthers').innerHTML = styleCards(S.filter(g => g.id !== st.id));
+    // полоска со всеми стилями вверху страницы: текущий подсвечен и стоит по центру
+    const snav = $('#styleNav');
+    snav.innerHTML = `<div class="snav__in">${S.map(g => `<a class="chip" href="style.html?s=${g.id}"${g.id === st.id ? ' aria-current="page"' : ''}>${g.name}</a>`).join('')}</div>`;
+    const snavIn = $('.snav__in', snav), snavCur = $('[aria-current]', snav);
+    if (snavCur) snavIn.scrollLeft = snavCur.offsetLeft - (snavIn.clientWidth - snavCur.offsetWidth) / 2;
   } else if (grid) {
     if (isMasterPage) {
       const own = current ? W.filter(w => w.master === current.id) : [];
