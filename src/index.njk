@@ -1,0 +1,151 @@
+---
+layout: "base.njk"
+permalink: "index.html"
+title: "СТОСЕМНАДЦАТЬ — тату-студия в Серпухове"
+description: "Тату-студия СТОСЕМНАДЦАТЬ в историческом центре Серпухова. Первая Московская, 13/24. Работаем по записи."
+home: ""
+---
+<main>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero__bg" src="img/studio/y157.jpg" alt="" width="960" height="720" fetchpriority="high">
+  <div class="hero__body">
+    <h1 id="hero-title" class="hero__title">Тату-студия в центре Серпухова</h1>
+    <p class="hero__lead">Работаем по записи. Приходите с идеей или с референсом, а мастера подберём вместе.</p>
+    <a class="btn btn--lg" href="#book">Записаться</a>
+    <p class="hero__addr">Первая Московская, 13/24</p>
+  </div>
+</section>
+
+<!-- СПИНА: при прокрутке на ней проявляется тату, блок закреплён до конца -->
+<section class="ink" id="ink" aria-label="На спине проявляется татуировка">
+  <div class="ink__pin">
+    <div class="ink__stage">
+      <img class="ink__img" src="img/back/bare.jpg" alt="Мраморная статуя со спины" width="1920" height="1080" decoding="async">
+      <span class="ink__light" aria-hidden="true"></span>
+      <div class="ink__reveal"><img class="ink__img ink__img--ink" src="img/back/ink.jpg" alt="Та же статуя с татуировкой в виде крыльев на спине" width="1920" height="1080" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- МАСТЕРА -->
+<section class="sec masters" data-bg="img/studio/y035.jpg" id="masters" aria-labelledby="masters-h">
+  <header class="shead">
+    <div class="shead__top"><span>01 / мастера</span><span class="shead__meta" data-meta="masters"></span></div>
+    <h2 id="masters-h" class="sec-title">Тату-мастера</h2>
+  </header>
+  <ul class="mcards" id="mastersList"></ul>
+</section>
+
+<!-- РАБОТЫ -->
+<section class="sec works" data-bg="img/studio/y158.jpg" id="works" aria-labelledby="works-h">
+  <header class="shead">
+    <div class="shead__top"><span>02 / работы</span><span class="shead__meta" data-meta="works"></span></div>
+    <h2 id="works-h" class="sec-title">Портфолио работ</h2>
+  </header>
+  <ul class="scards" id="styleCards"></ul>
+  <div class="works__more">
+    <a class="btn" href="works.html">Смотреть все работы</a>
+  </div>
+</section>
+
+<!-- СТУДИЯ -->
+<section class="sec studio" data-bg="img/studio/y155.jpg" id="studio" aria-labelledby="studio-h">
+  <header class="shead">
+    <div class="shead__top"><span>03 / студия</span><span>Первая Московская, 13/24</span></div>
+    <h2 id="studio-h" class="sec-title">Студия</h2>
+  </header>
+  <div class="studio__grid">
+    <figure class="s1"><img src="img/studio/y157.jpg" alt="Зал студии: рабочие места мастеров и витрина" loading="lazy" decoding="async"></figure>
+    <div class="studio__text">
+      <p>Студия в особняке XIX века в историческом центре Серпухова. В зале тёмные стены, рабочие места мастеров, витрина и диван.</p>
+      <p>Первая Московская, 13/24. Ищите дверь с надписью Tattoo.</p>
+      <a class="btn btn--ghost" href="https://yandex.ru/maps/org/221240269133/" target="_blank" rel="noopener">Как добраться</a>
+    </div>
+    <figure class="s2"><img src="img/studio/y158.jpg" alt="Рабочие места мастеров" loading="lazy" decoding="async"></figure>
+    <figure class="s3"><img src="img/studio/y034.jpg" alt="Витрина и рабочий стол" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ И НАГРАДЫ -->
+<section class="sec reviews" data-bg="img/studio/studio-02.jpg" id="reviews" aria-labelledby="reviews-h">
+  <header class="shead">
+    <div class="shead__top"><span>04 / отзывы</span><span>Яндекс Карты</span></div>
+    <h2 id="reviews-h" class="sec-title">Отзывы</h2>
+  </header>
+  <p class="award">
+    <span class="award__txt"><small>Награда Яндекс Карт</small>«Хорошее место 2026»</span>
+    <svg class="award__crown" viewBox="232 270 326 258" aria-hidden="true" focusable="false">
+      <g fill="#FF9F0A" stroke="#FF9F0A" stroke-width="9" stroke-linejoin="round">
+        <path d="M262 352 312 410 325 362 352 418 400 300 448 418 473 362 488 410 538 352 488 496Q400 522 312 496Z"/>
+        <circle cx="260" cy="347" r="10" stroke="none"/><circle cx="325" cy="357" r="8" stroke="none"/><circle cx="400" cy="293" r="11" stroke="none"/><circle cx="473" cy="357" r="8" stroke="none"/><circle cx="540" cy="347" r="10" stroke="none"/>
+      </g>
+    </svg>
+  </p>
+  <div class="reviews__feature" aria-live="polite">
+    <svg class="reviews__ink" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
+    <blockquote id="revFeature"></blockquote>
+    <p class="reviews__who" id="revWho"></p>
+  </div>
+  <ol class="reviews__list" id="revList"></ol>
+  <a class="btn btn--ghost" href="https://yandex.ru/maps/org/221240269133/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a>
+</section>
+
+<!-- АРЕНДА -->
+<section class="sec rent" data-bg="img/studio/studio-06.jpg" id="rent" aria-labelledby="rent-h">
+  <header class="shead">
+    <div class="shead__top"><span>05 / аренда</span><span>Рабочие места</span></div>
+    <h2 id="rent-h" class="sec-title">Аренда места</h2>
+  </header>
+  <div class="rent__body">
+    <div class="rent__img"><img src="img/studio/y124.jpg" alt="Рабочее место в студии" loading="lazy" decoding="async"></div>
+    <div class="rent__text">
+      <p>Студия сдаёт рабочие места мастерам. Напишите, в каком стиле вы работаете, и пришлите примеры работ.</p>
+      <p>Условия обсудим лично.</p>
+      <a class="btn" href="https://t.me/martinovvn" target="_blank" rel="noopener">Узнать об аренде</a>
+    </div>
+  </div>
+</section>
+
+<!-- СЕРТИФИКАТ -->
+<section class="sec cert" data-bg="img/studio/studio-01.jpg" aria-labelledby="cert-h">
+  <header class="shead">
+    <div class="shead__top"><span>06 / сертификат</span><span>Натуральная кожа</span></div>
+    <h2 id="cert-h" class="sec-title">Подарочный сертификат</h2>
+  </header>
+  <p>Подарочные сертификаты студии сделаны из натуральной кожи. Напишите нам в Telegram, и мы расскажем, как заказать.</p>
+  <a class="btn btn--ghost" href="https://t.me/martinovvn" target="_blank" rel="noopener">Заказать сертификат</a>
+</section>
+
+<!-- МАГАЗИН -->
+<section class="sec shop" data-bg="img/studio/studio-04.jpg" id="shop" aria-labelledby="shop-h">
+  <header class="shead">
+    <div class="shead__top"><span>07 / магазин</span><span>Скоро открытие</span></div>
+    <h2 id="shop-h" class="sec-title">Магазин</h2>
+  </header>
+  <p>Скоро откроем магазин для клиентов: обезболивающее, заживляющая плёнка и набор для заживления.</p>
+  <a class="btn btn--ghost" href="https://t.me/tattoostore117" target="_blank" rel="noopener">Магазин в Telegram</a>
+</section>
+
+<!-- ЖУРНАЛ -->
+<section class="sec journal" data-bg="img/studio/studio-07.jpg" id="journal" aria-labelledby="journal-h">
+  <header class="shead">
+    <div class="shead__top"><span>08 / журнал</span><span class="shead__meta" data-meta="journal"></span></div>
+    <h2 id="journal-h" class="sec-title">Журнал</h2>
+  </header>
+  <ul class="jcards" id="journalCards"></ul>
+</section>
+
+<!-- ЗАПИСЬ -->
+<section class="sec book" data-bg="img/studio/y034.jpg" id="book" aria-labelledby="book-h">
+  <header class="shead">
+    <div class="shead__top"><span>09 / запись</span><span>Консультация бесплатная</span></div>
+    <h2 id="book-h" class="sec-title">Запись</h2>
+  </header>
+  <p class="book__lead">Выберите мастера и напишите ему в Telegram: идею, размер, место на теле и примеры. Консультация бесплатная. Если не знаете, к кому идти, напишите владельцу студии Николаю.</p>
+  <ul class="pick__list pick__list--grid" data-pick-list></ul>
+  <p class="book__alt">Или позвоните: <a href="tel:+79773577935">+7 (977) 357-79-35</a></p>
+</section>
+
+</main>

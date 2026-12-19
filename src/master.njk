@@ -1,0 +1,37 @@
+---
+layout: "base.njk"
+permalink: "master.html"
+title: "Тату-мастер — СТОСЕМНАДЦАТЬ"
+bodyClass: "page-master"
+home: "index.html"
+back: {"href":"index.html#masters","label":"Ко всем мастерам"}
+---
+<main class="mpage">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span aria-hidden="true">»</span><a href="index.html#masters">Мастера</a><span aria-hidden="true">»</span><span id="crumbName" aria-current="page"></span>
+  </nav>
+  <div class="mlayout">
+    <aside class="mside">
+      <figure class="mhero__ph" id="mPhoto"></figure>
+      <h1 class="mside__title" id="mTitle"></h1>
+      <p class="mhero__row" id="mStyles"></p>
+      <p id="mBio"></p>
+      <p class="mhero__links" id="mLinks"></p>
+      <a class="btn" id="mCta" href="index.html#book">Записаться к мастеру</a>
+    </aside>
+
+    <section class="mworks" aria-labelledby="mworks-h">
+      <h2 id="mworks-h" class="sblock__h">Работы мастера</h2>
+      <div class="grid grid--master" id="worksGrid"></div>
+      <p class="mworks__empty" id="worksEmpty" hidden>Портфолио появится здесь после согласования с мастером.</p>
+      <div class="works__more"><button type="button" class="btn" id="worksMore" hidden>Загрузить ещё</button></div>
+    </section>
+  </div>
+  <section class="others" aria-labelledby="others-h">
+    <header class="shead">
+    <div class="shead__top"><span>Ещё</span><span>Мастера студии</span></div>
+    <h2 id="others-h" class="sec-title">Другие мастера</h2>
+  </header>
+    <ul class="mcards" id="mastersList"></ul>
+  </section>
+</main>

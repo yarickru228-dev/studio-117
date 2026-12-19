@@ -1,0 +1,24 @@
+---
+layout: "base.njk"
+permalink: "article.html"
+title: "Журнал — СТОСЕМНАДЦАТЬ"
+bodyClass: "page-article"
+home: "index.html"
+back: {"href":"index.html#journal","label":"Назад к журналу"}
+---
+<main class="spage apage">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span aria-hidden="true">»</span><a href="index.html#journal">Журнал</a><span aria-hidden="true">»</span><span id="crumbArticle" aria-current="page"></span>
+  </nav>
+  <article class="article">
+    <p class="article__tag" id="articleTag"></p>
+    <h1 class="article__title" id="articleTitle"></h1>
+    <p class="article__lead" id="articleLead"></p>
+    <div class="article__body" id="articleBody"></div>
+    <p class="article__note">Это общие советы, а не медицинская рекомендация. Точные указания даёт ваш мастер.</p>
+    <a class="btn" href="index.html#book">Записаться</a>
+  </article>
+  <section class="sblock" aria-labelledby="articleMoreH">
+    <h2 class="sblock__h" id="articleMoreH">Другие статьи</h2>
+    <ul class="jcards" id="articleOthers"></ul>
+  </section></main>

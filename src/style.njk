@@ -1,0 +1,50 @@
+---
+layout: "base.njk"
+permalink: "style.html"
+title: "Стиль тату — СТОСЕМНАДЦАТЬ"
+bodyClass: "page-style"
+home: "index.html"
+back: {"href":"index.html#works","label":"Назад к портфолио"}
+---
+<nav class="snav" id="styleNav" aria-label="Стили"></nav>
+
+<main class="spage">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a><span aria-hidden="true">»</span><a href="index.html#works">Портфолио</a><span aria-hidden="true">»</span><span id="crumbStyle" aria-current="page"></span>
+  </nav>
+
+  <section class="shero">
+    <img class="shero__img" id="styleBanner" alt="">
+    <div class="shero__txt">
+      <h1 class="shero__title" id="styleTitle"></h1>
+      <p class="shero__lead" id="styleLead"></p>
+      <a class="btn" href="index.html#book">Записаться</a>
+    </div>
+  </section>
+
+  <section class="sblock" aria-labelledby="styleWorksH">
+    <h2 class="sblock__h" id="styleWorksH"></h2>
+    <div class="grid grid--style" id="worksGrid"></div>
+    <div class="works__more"><button type="button" class="btn" id="worksMore" hidden>Загрузить ещё</button></div>
+  </section>
+
+  <section class="sblock" aria-labelledby="styleMastersH">
+    <h2 class="sblock__h" id="styleMastersH">Мастера в этом стиле</h2>
+    <ul class="mpicks" id="styleMasters"></ul>
+  </section>
+
+  <section class="sblock sabout" aria-labelledby="styleAboutH">
+    <h2 class="sblock__h" id="styleAboutH"></h2>
+    <div class="sabout__txt" id="styleAbout"></div>
+  </section>
+
+  <section class="sblock" aria-labelledby="styleFaqH">
+    <h2 class="sblock__h" id="styleFaqH">Вопросы о стиле</h2>
+    <div class="faq" id="styleFaq"></div>
+  </section>
+
+  <section class="sblock" aria-labelledby="styleOthersH">
+    <h2 class="sblock__h" id="styleOthersH">Другие стили</h2>
+    <ul class="scards scards--small" id="styleOthers"></ul>
+  </section>
+</main>

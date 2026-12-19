@@ -573,6 +573,10 @@ html.has-pick { overflow: hidden; }
   .fab__label { display: none; }
 }
 
+/* Узкие телефоны: стрелка, название и две иконки вместе не помещаются, поэтому надпись скрываем, знак остаётся */
+@media (max-width: 479px) { .menu-btn ~ .brand .brand__txt { display: none; } }
+@media (max-width: 339px) { .brand__txt { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__title, .hero__lead, .hero .btn { animation-name: fade; }
