@@ -323,13 +323,6 @@
       </a></li>`).join('');
   const jhome = $('#journalCards');
   if (jhome) jhome.innerHTML = jcards(ART);
-  const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); };
-  const metaText = {
-    masters: () => `${M.length} ${plural(M.length, 'человек', 'человека', 'человек')} в студии`,
-    works: () => { const S = window.WORK_STYLES || []; const n = S.reduce((a, g) => a + g.works.length, 0); return `${S.length} ${plural(S.length, 'стиль', 'стиля', 'стилей')} · ${n} ${plural(n, 'работа', 'работы', 'работ')}`; },
-    journal: () => `${ART.length} ${plural(ART.length, 'статья', 'статьи', 'статей')}`
-  };
-  $$('[data-meta]').forEach(el => { const f = metaText[el.dataset.meta]; if (f) el.textContent = f(); });
   if (isArticle) {
     const art = ART.find(x => x.id === new URLSearchParams(location.search).get('a')) || ART[0];
     document.title = `${art.title} — СТОСЕМНАДЦАТЬ`;

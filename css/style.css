@@ -128,7 +128,6 @@ html.has-menu { overflow: hidden; }
 .msheet__list { list-style: none; margin: 0; padding: 0; }
 .msheet__list li + li { border-top: 1px solid var(--line); }
 .msheet__link { display: flex; align-items: baseline; gap: 1rem; min-height: 3rem; padding: .55rem 0; color: var(--white); text-decoration: none; font: 400 1.375rem/1.15 var(--f-head); text-transform: uppercase; letter-spacing: .02em; align-items: center; }
-.msheet__no { flex: none; width: 1.75rem; font: 400 .75rem/1 var(--f-text); letter-spacing: .08em; color: var(--mute); font-variant-numeric: tabular-nums; }
 .msheet__link:active { color: var(--brass); }
 @media (hover: hover) and (pointer: fine) { .msheet__link:hover { color: var(--brass); } }
 .msheet__contacts { flex: none; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 0; padding: .75rem 1.25rem calc(1rem + var(--sab)); max-width: none; border-top: 1px solid var(--line); font: 400 .875rem/1.3 var(--f-text); }
@@ -300,8 +299,7 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 .sec::before { content: ""; position: absolute; inset: 0 0 auto 0; height: min(100%, 44rem); z-index: -1; background: var(--bg-img) center / cover no-repeat; filter: grayscale(1) brightness(.38); -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); opacity: 0; transition: opacity .9s ease; pointer-events: none; }
 .sec.has-bg::before { opacity: 1; }
 .shead { justify-self: stretch; width: 100%; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
-.shead__top { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .85rem; border-bottom: 1px solid rgba(255, 255, 255, .28); color: var(--mute); font: 400 var(--fs-label)/1.4 var(--f-text); letter-spacing: .02em; }
-.shead .sec-title { margin: clamp(1.25rem, 3vw, 2.25rem) 0 0; text-align: left; font-size: clamp(2.2rem, 10vw, 8.5rem); line-height: .92; }
+.shead .sec-title { margin: 0; text-align: left; font-size: clamp(2.2rem, 10vw, 8.5rem); line-height: .92; }
 .no { font: 400 var(--fs-label)/1 var(--f-text); font-style: normal; color: var(--mute); margin-right: .65rem; letter-spacing: .02em; }
 .mcard, .scard { text-align: left; }
 .mcards { width: 100%; }
