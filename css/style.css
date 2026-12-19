@@ -343,6 +343,9 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 .article__title { margin: .6rem 0 1rem; font: 400 clamp(2rem, 5vw, 3.8rem)/1.05 var(--f-head); text-transform: uppercase; }
 .article__lead { margin: 0 0 1.5rem; color: #e4e4e4; }
 .article__h { margin: 2rem 0 .75rem; font: 400 clamp(1.5rem, 3vw, 2rem)/1 var(--f-head); text-transform: uppercase; }
+.article__p { margin: 0 0 1rem; color: #d6d6d6; font: 400 1.0625rem/1.75 var(--f-text); max-width: 42rem; }
+.article__src { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; font: 400 .9375rem/1.5 var(--f-text); color: var(--mute); }
+.article__src a { color: var(--white); text-underline-offset: .25em; text-decoration-color: var(--line); }
 .article__list { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; color: #d6d6d6; font: 400 1rem/1.7 var(--f-text); }
 .article__note { margin: 2rem 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r-ui); color: var(--mute); font: 400 .875rem/1.6 var(--f-text); }
 

@@ -335,7 +335,8 @@
     document.title = `${art.title} — СТОСЕМНАДЦАТЬ`;
     $('#crumbArticle').textContent = art.title; $('#articleTag').textContent = art.tag;
     $('#articleTitle').textContent = art.title; $('#articleLead').textContent = art.lead;
-    $('#articleBody').innerHTML = art.sections.map(s => `<h2 class="article__h">${s.h}</h2><ul class="article__list">${s.items.map(t => `<li>${t}</li>`).join('')}</ul>`).join('');
+    $('#articleBody').innerHTML = art.sections.map(s => `<h2 class="article__h">${s.h}</h2>${(s.p || []).map(t => `<p class="article__p">${t}</p>`).join('')}${s.items ? `<ul class="article__list">${s.items.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`).join('')
+      + (art.sources ? `<h2 class="article__h">Что читали</h2><ul class="article__src">${art.sources.map(x => `<li><a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a></li>`).join('')}</ul>` : '');
     $('#articleOthers').innerHTML = jcards(ART.filter(x => x.id !== art.id));
   }
   /* Главная: карточки стилей ведут на страницы стилей */
