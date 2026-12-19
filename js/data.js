@@ -25,7 +25,7 @@ window.MASTERS = [
   { id: 'sasha', name: 'Александра', short: 'Александра', role: 'Мастер', styles: ['Графика', 'Тёмная абстракция', 'Мини', 'Фрихенд'], count: 17,
     portrait: 'img/portraits/sasha.jpg', tg: 'https://t.me/duh_tattooh', book: 'https://t.me/DUH_MOREI',
     bio: 'Рисует графику с анатомией и тёмную абстракцию, работает фрихендом. Делает мини-тату и каллиграфию. Серии работ называет, например, Afterimage и Dissolution.' },
-  { id: 'zaitsev', name: 'Никита Зайцев', short: 'Никита', role: 'Мастер', styles: ['Киберсигилизм', 'Абстракция'], count: 24,
+  { id: 'zaitsev', name: 'Никита', short: 'Никита', role: 'Мастер', styles: ['Киберсигилизм', 'Абстракция'], count: 24,
     portrait: null, tg: 'https://t.me/zaitsevtttoo', book: 'https://t.me/zaitsevttt',
     bio: 'С чёрным работает 6–7 лет. Делает графику, киберсигилизм и большую абстракцию, а ещё японский стиль в своей трактовке.' },
   { id: 'anton', name: 'Антон', short: 'Антон', role: 'Мастер', styles: [], count: 0,
