@@ -258,6 +258,7 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 
 /* Отзывы и награды */
 .reviews { text-align: center; display: grid; justify-items: center; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 760px) { .reviews .award, .reviews > .btn { justify-self: start; } }
 .sec.studio { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .award { display: inline-flex; align-items: center; gap: clamp(.9rem, 2.2vw, 1.6rem); padding: clamp(1rem, 2vw, 1.5rem) clamp(1.25rem, 3vw, 2.4rem); border: 1px solid var(--line); border-radius: 999px; margin: .5rem 0 2.5rem; font: 400 clamp(1.2rem, 3.2vw + .3rem, 2rem)/1.15 var(--f-head); text-transform: uppercase; }
 .award__txt { display: flex; flex-direction: column; gap: .5rem; }
