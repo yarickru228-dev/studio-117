@@ -366,6 +366,14 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 
 /* Запись: выбор мастера */
 .book { display: grid; justify-items: stretch; text-align: left; }
+/* Сертификат и магазин: малые блоки, заголовок слева, текст и кнопка справа, вес меньше, чем у мастеров и работ */
+@media (min-width: 900px) {
+  .cert, .shop { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .cert .shead, .shop .shead { grid-row: 1 / span 2; margin: 0; align-self: center; }
+  .cert .shead .sec-title, .shop .shead .sec-title { font-size: clamp(2.2rem, 5.4vw, 5.25rem); }
+  .cert > p, .shop > p { grid-column: 2; align-self: end; margin: 0 0 1.25rem; }
+  .cert > .btn, .shop > .btn { grid-column: 2; align-self: start; }
+}
 .book__lead { color: #d0d0d0; margin-bottom: 2rem; max-width: 46rem; }
 .book__alt { margin: 2rem 0 0; color: var(--mute); font: 400 .875rem var(--f-text); }
 .pick__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; width: 100%; text-align: left; }
@@ -581,7 +589,7 @@ html.has-pick { overflow: hidden; }
   .studio__text .btn { width: 100%; }
   .rent__body { grid-template-columns: minmax(0, 1fr); }
   .rent__img { aspect-ratio: 4 / 3; }
-  .rent__text { text-align: center; }
+  .rent__text { text-align: left; }
   .rent__text .btn { width: 100%; }
   .reviews__feature { min-height: 15rem; padding: 3.25rem 2.75rem; }
   .reviews__feature blockquote { font-size: 1rem; }
