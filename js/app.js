@@ -82,7 +82,7 @@
         <span class="mcard__ph${m.portrait ? '' : ' mcard__ph--empty'}">${m.portrait
           ? `<img src="${m.portrait}" alt="Мастер ${m.name}" loading="lazy" decoding="async" width="320" height="320">`
           : `<span aria-hidden="true">${m.short[0]}</span>`}</span>
-        <span class="mcard__name"><i class="no">${String(i + 1).padStart(2, '0')}</i>${m.name}</span>
+        <span class="mcard__name">${m.name}</span>
         <span class="mcard__style">${m.styles.length ? m.styles.join(' · ') : m.role}</span>
       </a></li>`).join('');
   }
