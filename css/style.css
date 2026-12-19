@@ -87,7 +87,7 @@ p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
   background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .3s ease;
 }
 .top.is-scrolled { border-bottom-color: var(--line); }
-.brand { display: flex; align-items: center; gap: .85rem; min-height: 2.75rem; text-decoration: none; justify-self: center; grid-column: 2; }
+.brand { display: flex; align-items: center; justify-content: center; gap: .85rem; min-height: 2.75rem; min-width: 2.75rem; text-decoration: none; justify-self: center; grid-column: 2; }
 .brand__mark { flex: none; width: 2.9rem; height: 2.9rem; color: var(--white); overflow: visible; }
 .brand__txt { display: flex; flex-direction: column; gap: .45rem; }
 .brand__name { font: 700 clamp(.95rem, 1.4vw, 1.15rem)/1 var(--f-logo); letter-spacing: .2em; }
@@ -419,8 +419,10 @@ html.has-pick { overflow: hidden; }
 .pick__ta:focus { outline: none; border-color: var(--white); }
 .pick__msg { margin-top: .25rem; color: #d6d6d6; font-size: .9375rem; }
 .pick__err { margin: 0 0 .75rem; color: var(--err); font: 400 .875rem/1.5 var(--f-text); }
-.pick__nav { display: flex; gap: .75rem; margin-top: 1.25rem; }
-.pick__nav .btn { flex: 1; }
+.pick__nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.pick__nav .btn { flex: 1 1 9rem; min-width: 0; }
+.pick__nav .btn[data-act="back"] { flex: 0 1 7rem; }
+.pick__nav .btn[data-act="send"] { flex: 2 1 14rem; }
 .pick__alt a { text-underline-offset: .2em; }
 .pick__x { position: absolute; top: .9rem; right: .9rem; z-index: 2; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); color: var(--white); cursor: pointer; transition: transform .16s var(--ease-out), background-color .2s ease; }
 .pick__x:active { transform: scale(.94); }
