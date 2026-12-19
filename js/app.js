@@ -323,9 +323,6 @@
       </a></li>`).join('');
   const jhome = $('#journalCards');
   if (jhome) jhome.innerHTML = jcards(ART);
-  // заголовок блока: число статей, без слова «журнал»; без скрипта остаётся «Статьи»
-  const jh = $('#journal-h');
-  if (jh) { const n = ART.length, m10 = n % 10, m100 = n % 100; jh.textContent = `${n} ${m10 === 1 && m100 !== 11 ? 'статья' : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? 'статьи' : 'статей')}`; }
   if (isArticle) {
     const art = ART.find(x => x.id === new URLSearchParams(location.search).get('a')) || ART[0];
     document.title = `${art.title} — СТОСЕМНАДЦАТЬ`;
