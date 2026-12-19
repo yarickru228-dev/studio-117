@@ -492,7 +492,7 @@ html.has-pick { overflow: hidden; }
 .fab.is-open .fab__ic--open { animation: none; }
 @keyframes fab-ring { 0% { opacity: .7; transform: scale(1); } 38%, 100% { opacity: 0; transform: scale(1.75); } }
 @keyframes fab-nudge { 0%, 14%, 100% { rotate: 0deg; } 3% { rotate: -14deg; } 6% { rotate: 12deg; } 9% { rotate: -7deg; } 12% { rotate: 3deg; } }
-.fab__label { position: absolute; right: calc(100% + .75rem); top: 50%; translate: 0 -50%; padding: .6rem 1rem; border-radius: 999px; background: var(--bg-3); color: var(--white); font: 500 var(--fs-label)/1 var(--f-ui, 'Unbounded', sans-serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 24px rgb(0 0 0 / .45); pointer-events: none; animation: fab-label .5s var(--ease-out) 1.4s both; transition: opacity .2s ease, transform .25s var(--ease-out); }
+.fab__label { position: absolute; right: calc(100% + .75rem); top: 50%; translate: 0 -50%; padding: .6rem 1rem; border-radius: 999px; background: var(--bg-3); color: var(--white); font: 600 var(--fs-label)/1 var(--f-text); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 24px rgb(0 0 0 / .45); pointer-events: none; animation: fab-label .5s var(--ease-out) 1.4s both; transition: opacity .2s ease, transform .25s var(--ease-out); }
 .fab.is-open .fab__label { opacity: 0; transform: translateX(8px); animation: none; }
 @keyframes fab-label { from { opacity: 0; transform: translateX(12px); } }
 .fab__ic { grid-area: 1 / 1; transition: opacity .2s ease, transform .3s var(--ease-out), filter .2s ease; }
