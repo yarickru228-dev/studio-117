@@ -181,7 +181,9 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 .mcard { display: block; text-decoration: none; text-align: center; }
 .mcard__ph { aspect-ratio: 1 / 1; border-radius: var(--r-img); overflow: hidden; background: var(--bg-2); display: grid; place-items: center; }
 .mcard__ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform .5s var(--ease-out); }
-.mcard__ph--empty span { font: 400 5rem/1 var(--f-head); color: var(--mute); }
+/* Мастер без фото: монограмма в тонком кольце, как знак студии, а не пустая плитка */
+.mcard__ph--empty, .mhero__ph:has(> span) { container-type: inline-size; background: radial-gradient(circle at 50% 40%, #262626, #121212 72%); }
+.mcard__ph--empty span, .mhero__ph > span { display: grid; place-items: center; width: 54cqw; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(200 168 106 / .5); font: 400 27cqw/1 var(--f-head); color: var(--white); }
 .mcard__name { display: block; margin-top: 1rem; font: 400 clamp(1.3rem, 1.9vw, 1.65rem)/1.1 var(--f-head); text-transform: uppercase; }
 .mcard__style { display: block; margin-top: .3rem; color: var(--mute); font: 400 .8125rem/1.5 var(--f-text); }
 
@@ -208,7 +210,6 @@ html { overflow-anchor: none; } /* высоту блока меняем сами
 .mpick { position: relative; display: block; border-radius: var(--r-img); overflow: hidden; text-decoration: none; background: var(--bg-2); }
 .mpick__ph { display: grid; place-items: center; aspect-ratio: 1; }
 .mpick__ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform .5s var(--ease-out); }
-.mpick__ph.mcard__ph--empty span { font: 400 6rem/1 var(--f-head); color: var(--mute); }
 .sabout { text-align: center; }
 .sabout .sblock__h { font-size: clamp(2rem, 4.4vw, 3.2rem); margin-bottom: 0; }
 .sabout .sblock__h::after { content: ""; display: block; width: 4.5rem; height: 1px; margin: 1.25rem auto 0; background: linear-gradient(90deg, transparent, var(--brass) 20%, var(--brass) 80%, transparent); }
@@ -429,7 +430,6 @@ html.has-pick { overflow: hidden; }
 .mpage__title { font: 400 clamp(2rem, 5vw, 3.6rem)/1.1 var(--f-head); text-transform: uppercase; text-align: center; margin: clamp(1.5rem, 3vw, 2.5rem) 0; }
 .mhero__ph { margin: 0; aspect-ratio: 1; border-radius: var(--r-img); overflow: hidden; background: var(--bg-2); display: grid; place-items: center; }
 .mhero__ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
-.mhero__ph span { font: 400 9rem/1 var(--f-head); color: var(--mute); }
 .mhero__row b { color: var(--mute); font-weight: 500; }
 /* Страница мастера: слева закреплённая карточка, справа работы крупно */
 .mlayout { display: grid; grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; margin-top: clamp(1rem, 2.5vw, 2rem); padding-bottom: clamp(3rem, 6vw, 6rem); }
@@ -586,7 +586,6 @@ html.has-pick { overflow: hidden; }
   .reviews__feature blockquote { font-size: 1rem; }
   .reviews .btn { width: 100%; }
 
-  .mhero__ph span { font-size: 6rem; }
   .mpage__title { font-size: clamp(1.75rem, 8vw, 2.4rem); }
 
   /* Окно выбора мастера снизу, как шторка */
