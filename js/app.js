@@ -108,6 +108,7 @@
   dlg.setAttribute('aria-labelledby', 'pickTitle');
   dlg.innerHTML = `
     <button type="button" class="pick__x" data-act="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="pick__grab" aria-hidden="true"><span></span></div>
     <div class="pick__box" id="pickBox"></div>`;
   document.body.append(dlg);
   const box = $('#pickBox', dlg);
@@ -219,6 +220,12 @@
     if (e.target === dlg) closePick(); // нажатие мимо окна попадает на сам dialog, клик с клавиатуры (Enter на кнопке) сюда не попадает
   });
   dlg.addEventListener('cancel', e => { e.preventDefault(); closePick(); });
+  /* Жест на телефоне: шторку записи можно утянуть вниз за ручку сверху (тянется 1:1, закрытие по расстоянию или скорости) */
+  { const grab = $('.pick__grab', dlg); let pid = null, y0 = 0, dy = 0, v = 0, ly = 0, lt = 0, h = 1;
+    grab.addEventListener('pointerdown', e => { if (pid !== null) return; pid = e.pointerId; y0 = ly = e.clientY; lt = e.timeStamp; dy = 0; v = 0; h = dlg.getBoundingClientRect().height || 1; dlg.classList.add('is-dragging'); grab.setPointerCapture(pid); });
+    grab.addEventListener('pointermove', e => { if (e.pointerId !== pid) return; const raw = e.clientY - y0; dy = raw > 0 ? raw : raw * .12; const dt = e.timeStamp - lt; if (dt > 0) v = (e.clientY - ly) / dt; ly = e.clientY; lt = e.timeStamp; dlg.style.transform = `translateY(${dy}px)`; });
+    const end = e => { if (e.pointerId !== pid) return; pid = null; try { grab.releasePointerCapture(e.pointerId); } catch (_) {} dlg.classList.remove('is-dragging'); dlg.style.transform = ''; if (dy > h * .4 || v > .5) closePick(); };
+    grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end); }
   /* ---------- Страница мастера: портрет, текст, его работы ---------- */
   if (isMasterPage && current) {
     document.title = `${current.name}: тату-мастер — СТОСЕМНАДЦАТЬ`;
