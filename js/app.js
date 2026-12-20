@@ -50,10 +50,8 @@
   const ink = $('#ink');
   if (ink) {
     const layer = $('.ink__reveal', ink), pin = $('.ink__pin', ink);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      layer.style.setProperty('--e', '106');
-      ink.classList.add('is-done'); // высота блока = один экран, тату уже проявлено
-    } else {
+    {
+      // Проявление идёт ровно за пальцем, без времени и пружины, поэтому режим «уменьшить движение» его не отключает: на телефонах он часто включён вместе с экономией заряда, и тату пропадало бы совсем
       const clamp01 = v => Math.min(1, Math.max(0, v));
       let queued = false, last = -1;
       // Положение блока читаем заново на каждом кадре: шрифты, картинки и адресная строка двигают вёрстку выше него, и запомненное значение быстро устаревает
@@ -66,6 +64,10 @@
       };
       const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       addEventListener('scroll', onScroll, { passive: true });
+      // Страховка: часть браузеров редко присылает scroll во время инерции, пока блок на экране, читаем положение каждый кадр
+      let watching = false;
+      const tick = () => { update(); if (watching) requestAnimationFrame(tick); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(en => { const on = en[0].isIntersecting; if (on && !watching) { watching = true; requestAnimationFrame(tick); } else if (!on) watching = false; }).observe(ink);
       addEventListener('resize', onScroll); addEventListener('load', onScroll); update();
     }
   }
