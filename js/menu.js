@@ -50,10 +50,11 @@
     e.preventDefault();
     close();
     const href = a.getAttribute('href');
+    if (window.inkJump) window.inkJump(href);
     setTimeout(() => { location.href = href; }, reduce.matches ? 0 : 250);
   });
   // телефон, повернули в ландшафт или растянули окно: шторка на компьютере не нужна
-  matchMedia('(min-width: 1100px)').addEventListener('change', e => { if (e.matches && document.querySelector('.top__nav')) close(true); });
+  matchMedia('(min-width: 1360px)').addEventListener('change', e => { if (e.matches && document.querySelector('.top__nav')) close(true); });
 
   /* Жест: шапка шторки тянется пальцем 1:1, на отпускании решают расстояние или скорость */
   let id = null, y0 = 0, dy = 0, t0 = 0, h = 1, lastY = 0, lastT = 0, v = 0;

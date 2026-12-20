@@ -1,7 +1,7 @@
 // Сборка сайта: страницы из src/ превращаются в обычные html в _site/.
-// Папки css, js, img, fonts, logo и иконки копируются как есть.
+// Папки css, js, img, fonts и иконки копируются как есть.
 module.exports = function (eleventyConfig) {
-  for (const p of ['css', 'js', 'img', 'fonts', 'logo', 'favicon.svg', 'apple-touch-icon.png']) {
+  for (const p of ['css', 'js', 'img', 'fonts', 'favicon.svg', 'apple-touch-icon.png']) {
     eleventyConfig.addPassthroughCopy(p);
   }
   return {

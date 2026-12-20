@@ -83,6 +83,15 @@
       const tick = () => { update(); if (watching) requestAnimationFrame(tick); };
       if ('IntersectionObserver' in window) new IntersectionObserver(en => { const on = en[0].isIntersecting; if (on && !watching) { watching = true; requestAnimationFrame(tick); } else if (!on) watching = false; }).observe(ink);
       addEventListener('resize', onScroll); addEventListener('load', onScroll); update();
+      // Переход по ссылке на раздел ниже статуи («Работы», «Студия» и т. д.): сначала сворачиваем блок, потом браузер считает, куда крутить.
+      // Иначе плавная прокрутка идёт к старой высоте страницы, а блок схлопывается на полпути и прокрутка встаёт на статуе.
+      window.inkJump = href => {
+        if (!href || href.charAt(0) !== '#' || href.length < 2) return;
+        const t = document.getElementById(decodeURIComponent(href.slice(1)));
+        if (!t || t.getBoundingClientRect().top <= ink.getBoundingClientRect().top) return;
+        last = 106; layer.style.setProperty('--e', 106); release();
+      };
+      document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) window.inkJump(a.getAttribute('href')); }, true);
     }
   }
 

@@ -26,10 +26,10 @@ window.MASTERS = [
     portrait: 'img/portraits/sasha.jpg', tg: 'https://t.me/duh_tattooh', book: 'https://t.me/DUH_MOREI',
     bio: 'Рисует графику с анатомией и тёмную абстракцию, работает фрихендом. Делает мини-тату и каллиграфию. Серии работ называет, например, Afterimage и Dissolution.' },
   { id: 'zaitsev', name: 'Никита', short: 'Никита', role: 'Мастер', styles: ['Киберсигилизм', 'Абстракция'], count: 32,
-    portrait: null, tg: 'https://t.me/zaitsevtttoo', book: 'https://t.me/zaitsevttt',
+    portrait: 'img/portraits/zaitsev.jpg', tg: 'https://t.me/zaitsevtttoo', book: 'https://t.me/zaitsevttt',
     bio: 'С чёрным работает 6–7 лет. Делает графику, киберсигилизм и большую абстракцию, а ещё японский стиль в своей трактовке.' },
   { id: 'anton', name: 'Антон', short: 'Антон', role: 'Мастер', styles: ['Реализм', 'Орнаментал', 'Японский стиль'], count: 26,
-    portrait: null, tg: 'https://t.me/Zubaner', book: 'https://t.me/Zubaner',
+    portrait: 'img/portraits/anton.jpg', tg: 'https://t.me/Zubaner', book: 'https://t.me/Zubaner',
     bio: 'Мастер студии. Делает реализм: животные, розы, портреты. Есть работы в орнаментале и японском стиле.' }
 ];
 
