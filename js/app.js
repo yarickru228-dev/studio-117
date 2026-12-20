@@ -17,6 +17,13 @@
   };
   const track = (pts, x, y) => { const t = now(); pts.push({ x, y, t }); while (pts.length > 1 && t - pts[0].t > 100) pts.shift(); };
 
+  /* ---------- Открытие страницы: всегда с начала (кроме «назад» и ссылок с якорем) ---------- */
+  const navType = (performance.getEntriesByType('navigation')[0] || {}).type;
+  if (!location.hash && navType && navType !== 'back_forward') {
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); } // при уходе со страницы «назад» снова восстанавливает место
+    scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   /* ---------- Шапка ---------- */
   const topBar = $('#top');
   const onScroll = () => topBar.classList.toggle('is-scrolled', scrollY > 8);
@@ -37,38 +44,29 @@
     fab.addEventListener('click', e => { if (e.target.closest('.fab__item')) setFab(false); });
   }
 
-  /* ---------- Спина: тату проявляется сверху вниз вместе с прокруткой (1:1, без пружины) ---------- */
+  /* ---------- Спина: тату проявляется сверху вниз вместе с прокруткой (1:1, без пружины) ----------
+     Высота блока не меняется и прокрутку мы не трогаем: иначе на телефоне рвётся инерция, а переходы по ссылкам останавливаются на полпути.
+     Размеры берём из вёрстки (svh), а не из innerHeight: тот скачет, когда прячется адресная строка. */
   const ink = $('#ink');
   if (ink) {
-    const layer = $('.ink__reveal', ink);
-    let queued = false, done = false;
-    const clamp01 = v => Math.min(1, Math.max(0, v));
-    // Тату проявилось целиком: оно остаётся, блок перестаёт закреплять страницу
-    const finish = () => {
-      if (done) return;
-      done = true;
-      const top = ink.getBoundingClientRect().top + scrollY;
-      const extra = ink.offsetHeight - innerHeight;
+    const layer = $('.ink__reveal', ink), pin = $('.ink__pin', ink);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       layer.style.setProperty('--e', '106');
-      ink.classList.add('is-done'); // высота блока = один экран
-      // выкинутая высота лежала выше текущей точки: возвращаем прокрутку на то же место
-      if (scrollY > top) scrollTo({ top: Math.max(top, scrollY - extra), behavior: 'instant' });
-      removeEventListener('scroll', onScroll);
-      removeEventListener('resize', update);
-    };
-    const update = () => {
-      queued = false;
-      if (done) return;
-      const top = ink.getBoundingClientRect().top + scrollY;
-      const extra = ink.offsetHeight - innerHeight;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || scrollY - top >= extra - 1) return finish();
-      const t = clamp01((scrollY - top) / extra); // 0..1 по всему закреплённому участку
-      const p = clamp01(t / .85); // на последних 15% тату уже целиком, блок ещё закреплён
-      layer.style.setProperty('--e', (8 + p * 98).toFixed(2));
-    };
-    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', update); update();
+      ink.classList.add('is-done'); // высота блока = один экран, тату уже проявлено
+    } else {
+      const clamp01 = v => Math.min(1, Math.max(0, v));
+      let queued = false, top = 0, extra = 1, last = -1;
+      const measure = () => { top = ink.getBoundingClientRect().top + scrollY; extra = Math.max(1, ink.offsetHeight - pin.offsetHeight); update(); };
+      const update = () => {
+        queued = false;
+        const p = clamp01(clamp01((scrollY - top) / extra) / .85); // на последних 15% тату уже целиком, блок ещё закреплён
+        const e = +(8 + p * 98).toFixed(1);
+        if (e !== last) { last = e; layer.style.setProperty('--e', e); }
+      };
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', measure); addEventListener('load', measure); measure();
+    }
   }
 
   /* ---------- Мастера: портрет + имя + стили, ведёт на страницу мастера ---------- */
