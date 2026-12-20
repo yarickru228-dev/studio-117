@@ -55,17 +55,18 @@
       ink.classList.add('is-done'); // высота блока = один экран, тату уже проявлено
     } else {
       const clamp01 = v => Math.min(1, Math.max(0, v));
-      let queued = false, top = 0, extra = 1, last = -1;
-      const measure = () => { top = ink.getBoundingClientRect().top + scrollY; extra = Math.max(1, ink.offsetHeight - pin.offsetHeight); update(); };
+      let queued = false, last = -1;
+      // Положение блока читаем заново на каждом кадре: шрифты, картинки и адресная строка двигают вёрстку выше него, и запомненное значение быстро устаревает
       const update = () => {
         queued = false;
-        const p = clamp01(clamp01((scrollY - top) / extra) / .85); // на последних 15% тату уже целиком, блок ещё закреплён
+        const extra = Math.max(1, ink.offsetHeight - pin.offsetHeight);
+        const p = clamp01(clamp01(-ink.getBoundingClientRect().top / extra) / .85); // на последних 15% тату уже целиком, блок ещё закреплён
         const e = +(8 + p * 98).toFixed(1);
         if (e !== last) { last = e; layer.style.setProperty('--e', e); }
       };
       const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       addEventListener('scroll', onScroll, { passive: true });
-      addEventListener('resize', measure); addEventListener('load', measure); measure();
+      addEventListener('resize', onScroll); addEventListener('load', onScroll); update();
     }
   }
 
