@@ -59,7 +59,7 @@
         queued = false;
         const extra = Math.max(1, ink.offsetHeight - pin.offsetHeight);
         const p = clamp01(clamp01(-ink.getBoundingClientRect().top / extra) / .85); // на последних 15% тату уже целиком, блок ещё закреплён
-        const e = +(8 + p * 98).toFixed(1);
+        const e = Math.max(last, +(8 + p * 98).toFixed(1)); // только вперёд: проявилось один раз и больше не исчезает, сколько ни листай вверх
         if (e !== last) { last = e; layer.style.setProperty('--e', e); }
       };
       const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
