@@ -54,14 +54,18 @@
       // Проявление идёт ровно за пальцем, без времени и пружины, поэтому режим «уменьшить движение» его не отключает: на телефонах он часто включён вместе с экономией заряда, и тату пропадало бы совсем
       const clamp01 = v => Math.min(1, Math.max(0, v));
       let queued = false, last = -1;
-      // Когда тату проявилось целиком и блок ушёл с экрана, он перестаёт держать страницу: дальше его проходят как обычную картинку.
-      // Высота меняется только вне экрана. Если блок выше экрана, браузер сам удерживает место на странице (scroll anchoring), а где его нет (Safari), сдвигаем вручную.
-      const anchors = window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto');
+      // Как только тату проявилось целиком, блок перестаёт держать страницу и дальше работает как обычная картинка.
+      // Высота блока уменьшается до одного экрана, а прокрутка подгоняется так, чтобы картинка осталась на экране ровно там, где была: кадр не меняется.
+      // Срабатывает один раз; на это мгновение отключаем scroll anchoring, чтобы браузер не сдвинул страницу второй раз.
       const release = () => {
         if (last < 106 || ink.classList.contains('is-done')) return;
-        const r = ink.getBoundingClientRect();
-        if (r.top >= innerHeight) ink.classList.add('is-done');
-        else if (r.bottom <= 0) { const h = ink.offsetHeight; ink.classList.add('is-done'); if (!anchors) scrollBy({ top: ink.offsetHeight - h, behavior: 'instant' }); }
+        const html = document.documentElement, y = scrollY;
+        const r = ink.getBoundingClientRect(), pinTop = pin.getBoundingClientRect().top;
+        html.style.overflowAnchor = 'none';
+        ink.classList.add('is-done');
+        const next = Math.max(0, Math.round(y + r.top - pinTop));
+        if (next !== Math.round(y)) scrollTo({ top: next, behavior: 'instant' });
+        requestAnimationFrame(() => { html.style.overflowAnchor = ''; });
       };
       // Положение блока читаем заново на каждом кадре: шрифты, картинки и адресная строка двигают вёрстку выше него, и запомненное значение быстро устаревает
       const update = () => {
