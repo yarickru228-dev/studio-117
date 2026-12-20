@@ -54,6 +54,15 @@
       // Проявление идёт ровно за пальцем, без времени и пружины, поэтому режим «уменьшить движение» его не отключает: на телефонах он часто включён вместе с экономией заряда, и тату пропадало бы совсем
       const clamp01 = v => Math.min(1, Math.max(0, v));
       let queued = false, last = -1;
+      // Когда тату проявилось целиком и блок ушёл с экрана, он перестаёт держать страницу: дальше его проходят как обычную картинку.
+      // Высота меняется только вне экрана. Если блок выше экрана, браузер сам удерживает место на странице (scroll anchoring), а где его нет (Safari), сдвигаем вручную.
+      const anchors = window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto');
+      const release = () => {
+        if (last < 106 || ink.classList.contains('is-done')) return;
+        const r = ink.getBoundingClientRect();
+        if (r.top >= innerHeight) ink.classList.add('is-done');
+        else if (r.bottom <= 0) { const h = ink.offsetHeight; ink.classList.add('is-done'); if (!anchors) scrollBy({ top: ink.offsetHeight - h, behavior: 'instant' }); }
+      };
       // Положение блока читаем заново на каждом кадре: шрифты, картинки и адресная строка двигают вёрстку выше него, и запомненное значение быстро устаревает
       const update = () => {
         queued = false;
@@ -61,6 +70,7 @@
         const p = clamp01(clamp01(-ink.getBoundingClientRect().top / extra) / .85); // на последних 15% тату уже целиком, блок ещё закреплён
         const e = Math.max(last, +(8 + p * 98).toFixed(1)); // только вперёд: проявилось один раз и больше не исчезает, сколько ни листай вверх
         if (e !== last) { last = e; layer.style.setProperty('--e', e); }
+        release();
       };
       const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       addEventListener('scroll', onScroll, { passive: true });

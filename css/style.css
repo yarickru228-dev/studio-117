@@ -163,7 +163,7 @@ html.has-menu { overflow: hidden; }
 
 /* Спина: блок закреплён, пока прокрутка проявляет тату сверху вниз */
 .ink { position: relative; height: 320vh; height: 320svh; background: #070606; }
-.ink.is-done { height: 100svh; }
+.ink.is-done { height: 100vh; height: 100svh; }
 .ink__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .ink__stage { position: absolute; left: 50%; top: 50%; width: max(104vw, calc(100vh * 16 / 9)); width: max(104vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(-52%, -50%); }
 .ink__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
